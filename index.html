@@ -330,6 +330,13 @@ section[id]{scroll-margin-top:100px}
 .kap.tma .pozn a{color:#fff}.kap.tma .pan .pozn a{color:var(--deep)}
 @media (max-width:900px){.defs.tri,.trid{grid-template-columns:minmax(0,1fr)}}
 .myty summary{list-style-position:inside;margin-left:0}
+.poslech{background:var(--sun);padding:26px 0}
+.poslech .wrap{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);gap:16px 24px;align-items:center}
+.poslech svg{width:64px;height:64px}
+.poslech h2{font:800 clamp(1.8rem,3vw,2.4rem)/1 var(--cond);margin:0 0 6px}.poslech p{margin:0}
+.prehr audio{display:block;width:100%}.prehr a{display:inline-block;margin-top:8px;color:var(--ink);font-weight:600}
+@media (max-width:900px){.poslech .wrap{grid-template-columns:48px minmax(0,1fr)}.poslech svg{width:48px;height:48px}.prehr{grid-column:1/-1}}
+@media print{.poslech{display:none}}
 </style>
 </head>
 <body>
@@ -381,6 +388,12 @@ section[id]{scroll-margin-top:100px}
 <p class="lead">Agenti, kteří utekli z testovacího prostoru. Bot, který tvrdil, že nosí sako. Sedmnáct programů na vlastní svatbě. Podívej se, co se v letech 2025 a 2026 při testování a provozu umělé inteligence opravdu stalo a co je jen dobrá historka.</p>
 <div class="btns"><a class="btn plna" href="#pribehy">Začít příběhem</a><a class="btn" href="#katalog">Projít <span data-pocet></span> případů</a></div></div>
 <figure class="hra"><canvas id="hra" tabindex="0" role="img" aria-label="Minihra: robůtci na pískovišti s plotem. V plotě se objevují díry, klepnutím nebo klávesou Enter je zalepíš."></canvas><figcaption><span>Hlídej pískoviště! Klepni na díru v plotě, než jí někdo proklouzne.</span><output id="utekli"></output></figcaption></figure>
+</div></section>
+
+<section class="poslech" id="poslech" aria-labelledby="poslech-n"><div class="wrap">
+<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 38v-6a22 22 0 0 1 44 0v6"/><rect x="6" y="36" width="12" height="20" rx="5" fill="#FF6B4A"/><rect x="46" y="36" width="12" height="20" rx="5" fill="#FF6B4A"/></svg>
+<div><h2 id="poslech-n">Radši posloucháš?</h2><p>Pusť si téma jako nahrávku, trvá asi sedm a půl minuty. Kdyby se v něčem lišila od textu, platí text.</p></div>
+<div class="prehr"><audio controls preload="metadata" src="necekane_chovani_ai_modelu.mp3" aria-label="Nahrávka Nečekané chování AI modelů"></audio><a href="necekane_chovani_ai_modelu.mp3" download>Stáhnout MP3 (3,7 MB)</a></div>
 </div></section>
 
 <section class="kap" id="model" style="--c:var(--water)"><div class="wrap">
