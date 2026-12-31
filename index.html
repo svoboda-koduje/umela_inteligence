@@ -396,6 +396,8 @@ section[id]{scroll-margin-top:100px}
 /* PDF ke stažení */
 .stah{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;align-items:start}.stah>svg{width:72px;height:auto}.stah p{margin:0 0 16px;max-width:42em}
 @media (max-width:560px){.stah{grid-template-columns:48px minmax(0,1fr);gap:16px}.stah>svg{width:48px}}
+/* počitadlo návštěv */
+#navstevy b{display:inline-block;margin-left:4px;padding:2px 10px;border-radius:6px;background:var(--water);color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 /* obrázky k případům */
 .fobr{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer;margin:0 0 6px}.fobr input{width:22px;height:22px;accent-color:var(--ink);margin:0}
 .minis{display:grid;gap:8px;margin:12px 0}.minis.dve{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -708,6 +710,7 @@ section[id]{scroll-margin-top:100px}
     <div class="foot-bottom">
       <span>© 2026 SPŠE a VOŠ Pardubice</span>
       <span>Nečekané chování AI 2025–2026, stav k 31. 12. 2026</span>
+      <span id="navstevy" title="Počítá služba Abacus, bez cookies" hidden>Počet návštěv: <b></b></span>
     </div>
   </div>
 </footer>
@@ -1438,6 +1441,23 @@ form.addEventListener("dragstart",e=>e.preventDefault());
 form.addEventListener("click",e=>{if(ticho){e.preventDefault();e.stopPropagation();return}
   if(e.target.closest("#htah")){const byl=bok;HLEDANI.zavri();bok=byl?null:"r";if(!byl)y=70;nastav();uloz();return}
   if(bok&&zavreno())inp.focus()},true);
+})();
+
+/* ===== POČITADLO NÁVŠTĚV =====
+   Číslo uchovává bezplatná služba Abacus (abacus.jasoncameron.dev). Jedna návštěva = jedno otevření webu
+   v jedné záložce, obnovení stránky se znovu nepočítá. Mimo zveřejněný web se číslo jen čte. */
+(()=>{
+const el=document.querySelector("#navstevy"),K="umela-inteligence-navsteva",A="https://abacus.jasoncameron.dev/",C="svoboda-koduje/umela-inteligence";
+let byl=false;try{byl=!!sessionStorage.getItem(K)}catch(e){}
+const pocitat=location.hostname==="svoboda-koduje.github.io"&&!byl;
+const zkus=async n=>{
+  try{const r=await fetch(A+(pocitat?"hit/":"get/")+C,{cache:"no-store",referrerPolicy:"no-referrer"});
+    if(r.ok){const v=(await r.json()).value;if(pocitat)try{sessionStorage.setItem(K,"1")}catch(e){}
+      if(v>0){el.querySelector("b").textContent=v.toLocaleString("cs-CZ");el.hidden=false}return}
+    if(r.status===404)return}catch(e){}
+  /* plno (celá třída najednou) nebo výpadek: chvíli počkat a zkusit znovu */
+  if(n<4)setTimeout(()=>zkus(n+1),n*6000+Math.random()*8000)};
+zkus(1);
 })();
 </script>
 </body>
