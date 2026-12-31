@@ -409,6 +409,31 @@ section[id]{scroll-margin-top:100px}
 .oovl{display:flex;align-items:center;gap:10px;padding:4px 22px 20px}.oovl[hidden]{display:none}
 #ozav{position:absolute;z-index:2;right:12px;top:12px;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:10px;cursor:pointer}#ozav:hover{background:var(--ink);color:#fff}#ozav svg{display:block;width:100%}
 .hled-zamek2{overflow:hidden}
+/* přetahování vyhledávacího pole */
+.hledani form{padding-left:4px}
+.hledani form>svg{cursor:grab;touch-action:none}
+#htah{flex:none;width:36px;height:46px;border:0;background:none;padding:0;border-radius:10px;display:grid;place-items:center;cursor:grab;touch-action:none}
+#htah svg{width:16px;height:24px}#htah:hover{background:var(--paper)}
+.hledani.bok:not(.open),.hledani.tah{width:56px;transform:none;bottom:auto;left:auto;right:8px;top:clamp(96px,calc(var(--y)*1vh - 28px),calc(100vh - 68px));touch-action:none}
+.hledani.bok.vlevo:not(.open){right:auto;left:8px}
+.hledani.bok:not(.open) form,.hledani.tah form{width:56px;height:56px;border-radius:50%;padding:0;justify-content:center;cursor:grab;touch-action:none;position:relative}
+.hledani.bok:not(.open) form>svg,.hledani.tah form>svg{width:28px;height:28px}
+.hledani.bok:not(.open) #htah,.hledani.bok:not(.open) #hx,.hledani.tah #htah,.hledani.tah #hx{display:none}
+.hledani.bok:not(.open) input,.hledani.tah input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.hledani.bok:not(.open) form:hover{background:var(--water)}
+.hledani.tah,.hledani.tah.bok{left:var(--tx)!important;top:var(--ty)!important;right:auto!important;transform:translate(-50%,-50%)!important}
+.hledani.tah form,.hledani.tah form *{cursor:grabbing}
+.hledani.tah form{background:var(--sun)}
+#hcil{position:fixed;z-index:59;left:50%;bottom:18px;transform:translateX(-50%);width:min(620px,calc(100% - 28px));height:56px;border:3px dashed var(--ink);border-radius:16px;background:rgba(255,255,255,.86);display:grid;place-items:center;font-weight:600;pointer-events:none}
+#hcil[hidden]{display:none}#hcil.nad{background:var(--sun)}
+@media (min-width:861px){
+ .hledani.bok.open{transform:none;left:auto;right:8px;bottom:max(12px,calc(100vh - var(--y)*1vh - 28px));top:auto}
+ .hledani.bok.open.vlevo{right:auto;left:8px}
+ .hledani.bok.open .hpan{max-height:min(620px,calc(var(--y)*1vh - 120px))}
+ .hledani.bok.open.nahore{bottom:auto;top:max(96px,calc(var(--y)*1vh - 28px));flex-direction:column}
+ .hledani.bok.open.nahore .hpan{max-height:min(620px,calc(100vh - max(96px,var(--y)*1vh) - 90px))}
+}
+@media print{#hcil{display:none}}
 </style>
 </head>
 <body>
@@ -682,7 +707,7 @@ section[id]{scroll-margin-top:100px}
     </div>
   </div>
 </footer>
-<div class="hledani" id="hledani" role="search"><form autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="text" inputmode="search" enterkeyhint="search" id="hq" placeholder="Hledat kdekoli na webu" aria-label="Hledat na celém webu i ve zdrojovém dokumentu" aria-controls="hpan"><button type="button" id="hx" aria-label="Smazat hledaný text" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" id="hzav">Zavřít</button></form><div class="hpan" id="hpan" hidden><p id="hstav" role="status"></p><div class="hfil" id="hfil" role="group" aria-label="Kde hledat" hidden></div><ul id="hsez"></ul></div></div>
+<div class="hledani" id="hledani" role="search"><form autocomplete="off"><button type="button" id="htah"><svg viewBox="0 0 16 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="2.2"/><circle cx="12" cy="4" r="2.2"/><circle cx="4" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="4" cy="20" r="2.2"/><circle cx="12" cy="20" r="2.2"/></svg></button><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="text" inputmode="search" enterkeyhint="search" id="hq" placeholder="Hledat kdekoli na webu" aria-label="Hledat na celém webu i ve zdrojovém dokumentu" aria-controls="hpan"><button type="button" id="hx" aria-label="Smazat hledaný text" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" id="hzav">Zavřít</button></form><div class="hpan" id="hpan" hidden><p id="hstav" role="status"></p><div class="hfil" id="hfil" role="group" aria-label="Kde hledat" hidden></div><ul id="hsez"></ul></div></div><div id="hcil" aria-hidden="true" hidden>Pusť ho tady a pole se vrátí dolů</div>
 <dialog class="okno" id="okno" aria-labelledby="onaz"><button type="button" id="ozav" aria-label="Zavřít okno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="otelo"><div id="ofig"></div><div id="opop"></div><div class="oovl" id="oovl"><button type="button" class="btn" id="opred">Předchozí</button><button type="button" class="btn plna" id="odal">Další</button><span id="opoc"></span></div></div></dialog>
 
 <script>
@@ -1345,7 +1370,7 @@ const kresli=()=>{const v=vys.filter(r=>co==="vse"||(co==="dok")===!!r.e.dok);
   $$("button",fil).forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===co))};
 const beh=()=>{const t=inp.value.trim();krizek.hidden=!t;lim=30;co="vse";pan.scrollTop=0;
   if(!I)postav();q=dotaz(t);
-  if(!t||q.q.length<2){vys=[];sez.innerHTML="";fil.hidden=true;stav.textContent=t&&q.q?"Napiš aspoň dva znaky.":"Hledá v kapitolách, příbězích, katalogu, kvízu, slovníčku, zdrojích i v celém zdrojovém dokumentu. Háčky a čárky psát nemusíš.";return}
+  if(!t||q.q.length<2){vys=[];sez.innerHTML="";fil.hidden=true;stav.textContent=t&&q.q?"Napiš aspoň dva znaky.":"Hledá v kapitolách, příbězích, katalogu, kvízu, slovníčku, zdrojích i v celém zdrojovém dokumentu. Háčky a čárky psát nemusíš. Když pole překáží, chyť ho za tečky a přetáhni na bok.";return}
   const r=hledej(q);vys=r.V;const d=vys.filter(x=>x.e.dok).length,n=vys.length;
   stav.textContent=!n?"Nic jsme nenašli. Zkus méně slov nebo jiný tvar slova.":(r.nej===4?"Přesně tohle tu není, nejbližší výsledky: ":r.nej===3&&q.q.length>4?"Nalezeno v jiném tvaru, výsledků: ":"Výsledků: ")+n;
   fil.hidden=!n;fil.innerHTML=[["vse","Vše",n],["web","Web",n-d],["dok","Zdrojový dokument",d]].map(f=>`<button type="button" data-c="${f[0]}"${f[2]?"":" disabled"}>${f[1]} ${f[2]}</button>`).join("");kresli()};
@@ -1353,6 +1378,7 @@ HLEDANI.najdi=t=>{if(!I)postav();return hledej(dotaz(t))};
 const mob=matchMedia("(max-width:860px)");
 const otevri=()=>{if(box.classList.contains("open"))return;box.classList.add("open");pan.hidden=false;document.body.classList.toggle("hled-zamek",mob.matches);beh.t??=1;if(!vys.length)beh()};
 const zavri=()=>{box.classList.remove("open");pan.hidden=true;document.body.classList.remove("hled-zamek")};
+HLEDANI.zavri=()=>{zavri();inp.blur()};
 /* skok na výsledek a zvýraznění */
 let zv=null;
 const zvyrazni=(el,st)=>{zv?.classList.remove("nalezeno");zv=el;el.classList.add("nalezeno");let cil=null;
@@ -1377,6 +1403,37 @@ box.addEventListener("keydown",e=>{if(e.key==="Escape"){zavri();inp.blur()}
 document.addEventListener("pointerdown",e=>{if(box.classList.contains("open")&&!box.contains(e.target))zavri()});
 document.addEventListener("focusin",e=>{if(box.classList.contains("open")&&!box.contains(e.target))zavri()});
 document.addEventListener("keydown",e=>{const p=e.target.closest?.("input,select,textarea");if((e.key==="/"&&!p)||(e.key.toLowerCase()==="k"&&(e.ctrlKey||e.metaKey))){e.preventDefault();inp.focus();inp.select()}});
+})();
+
+/* ===== PŘETAHOVÁNÍ VYHLEDÁVACÍHO POLE =====
+   Dva stavy: dole uprostřed (celé pole), nebo na boku (kolečko s lupou). Poloha se pamatuje v prohlížeči. */
+(()=>{
+const box=document.querySelector("#hledani"),form=box.querySelector("form"),inp=box.querySelector("#hq"),ucho=box.querySelector("#htah"),cil=document.querySelector("#hcil");
+let bok=null,y=70,st=null,ticho=false;
+const uloz=()=>{try{localStorage.setItem("hledani-poloha",JSON.stringify({bok,y}))}catch(e){}};
+const nastav=()=>{box.classList.toggle("bok",!!bok);box.classList.toggle("vlevo",bok==="l");box.classList.toggle("nahore",y<50);box.style.setProperty("--y",y);
+  const t=bok?"Vrátit vyhledávání dolů doprostřed":"Odložit vyhledávání na bok";ucho.setAttribute("aria-label",t);ucho.title=bok?t:"Chyť a přetáhni na bok"};
+try{const p=JSON.parse(localStorage.getItem("hledani-poloha"));if(p&&(p.bok==="l"||p.bok==="r")&&p.y>=0&&p.y<=100){bok=p.bok;y=p.y}}catch(e){}
+nastav();
+const doma=e=>Math.abs(e.clientX-innerWidth/2)<Math.min(200,innerWidth*.22)&&e.clientY>innerHeight*.78;
+const zavreno=()=>!box.classList.contains("open");
+form.addEventListener("pointerdown",e=>{if(e.button||!zavreno()&&!e.target.closest("#htah"))return;
+  if(!bok&&e.target.closest("#hq,#hx,#hzav"))return;
+  st={id:e.pointerId,x:e.clientX,y:e.clientY,tah:false};ticho=false});
+addEventListener("pointermove",e=>{if(!st||e.pointerId!==st.id)return;
+  if(!st.tah){if(Math.hypot(e.clientX-st.x,e.clientY-st.y)<7)return;st.tah=true;ticho=true;HLEDANI.zavri();box.classList.add("tah");cil.hidden=false;try{form.setPointerCapture(st.id)}catch(x){}}
+  box.style.setProperty("--tx",e.clientX+"px");box.style.setProperty("--ty",e.clientY+"px");cil.classList.toggle("nad",doma(e))});
+const konec=e=>{if(!st||e.pointerId!==st.id)return;const t=st.tah;st=null;if(!t)return;
+  box.classList.remove("tah");cil.hidden=true;
+  if(e.type==="pointerup"){if(doma(e))bok=null;else{bok=e.clientX<innerWidth/2?"l":"r";y=Math.round(Math.max(0,Math.min(100,e.clientY/innerHeight*100)))}uloz()}
+  nastav();setTimeout(()=>ticho=false,60)};
+addEventListener("pointerup",konec);addEventListener("pointercancel",konec);
+/* myš by při tažení kolečka označovala text nebo otevřela pole */
+form.addEventListener("mousedown",e=>{if(bok&&zavreno()||e.target.closest("#htah"))e.preventDefault()});
+form.addEventListener("dragstart",e=>e.preventDefault());
+form.addEventListener("click",e=>{if(ticho){e.preventDefault();e.stopPropagation();return}
+  if(e.target.closest("#htah")){const byl=bok;HLEDANI.zavri();bok=byl?null:"r";if(!byl)y=70;nastav();uloz();return}
+  if(bok&&zavreno())inp.focus()},true);
 })();
 </script>
 </body>
