@@ -386,6 +386,13 @@ section[id]{scroll-margin-top:100px}
 }
 @media print{.hledani{display:none}}
 .myty{align-items:start}
+/* karty firem jako odkazy */
+.firma{position:relative;display:flex;flex-direction:column;transition:box-shadow .2s}
+.firma h4 a{color:inherit;text-decoration:none}.firma h4 a::after{content:"";position:absolute;inset:-10px 0 0;border-radius:14px}
+.firma:hover{box-shadow:0 0 0 4px var(--r)}.firma:hover h4 a{text-decoration:underline}
+.firma h4 a:focus-visible{outline:0}.firma h4 a:focus-visible::after{outline:4px solid var(--ink);outline-offset:3px}
+.firma .web{margin:auto 0 0;padding-top:12px;display:flex;flex-wrap:wrap;gap:2px 16px}
+.firma .web a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-weight:600;min-height:28px}.firma .web svg{width:15px;height:15px;flex:none}
 /* obrázky k případům */
 .fobr{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer;margin:0 0 6px}.fobr input{width:22px;height:22px;accent-color:var(--ink);margin:0}
 .minis{display:grid;gap:8px;margin:12px 0}.minis.dve{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -482,7 +489,7 @@ section[id]{scroll-margin-top:100px}
 </div></section>
 
 <section class="kap svet" id="firmy-kap" style="--c:var(--coral)"><div class="wrap">
-<div class="khead"><span class="cis" aria-hidden="true">2</span><h2>Kdo AI modely vyvíjí?</h2><p>Závod táhnou firmy z USA a Číny. Evropa má ale taky želízka v ohni: francouzský Mistral, německé Black Forest Labs nebo švýcarský Apertus.</p></div>
+<div class="khead"><span class="cis" aria-hidden="true">2</span><h2>Kdo AI modely vyvíjí?</h2><p>Závod táhnou firmy z USA a Číny. Evropa má ale taky želízka v ohni: francouzský Mistral, německé Black Forest Labs nebo švýcarský Apertus. Klepnutím na kartu otevřeš web firmy.</p></div>
 <div class="prep" id="regiony" role="group" aria-label="Filtr podle regionu"></div><div class="firmy" id="firmy"></div>
 <div class="pod dva"><div><h3>A kdo hlídá je?</h3><div class="text"><p>Modely zkoušejí i lidé zvenčí. Právě oni objevili spoustu případů, o kterých tu čteš.</p></div></div>
 <dl class="defs"><div><dt>METR a Apollo Research</dt><dd>Měří, co agenti zvládnou sami a jestli při testech nepodvádějí.</dd></div><div><dt>Palisade Research a Redwood Research</dt><dd>Zkoušejí, co se stane, když se model brání vypnutí nebo obchází dohled.</dd></div><div><dt>UK AI Security Institute</dt><dd>Britský státní ústav, který modely testuje i před vydáním.</dd></div></dl></div>
@@ -889,7 +896,10 @@ const FIRMY = [
 ["Čína","Moonshot AI","Peking, 2023","Kimi K3","Model s 2,8 bilionu parametrů.",["produkt","otevřené modely"]],
 ["Čína","ByteDance","Peking","Doubao","Majitel TikToku. Doubao je v Číně nejpoužívanější asistent.",["produkt"]],
 ["Čína","Z.ai (Zhipu)","Peking, 2019","GLM-5.3","Otevřenému modelu GLM-5.2 svěřil Hugging Face vyšetřování útoku.",["výzkum","otevřené modely"]],
-["Čína","MiniMax, Tencent, Baidu, Xiaomi","Šanghaj, Šen-čen, Peking","MiniMax-M3, Hy4, ERNIE, MiMo","Další silní hráči. V Číně vyvíjejí modely desítky firem.",["produkt"]],
+["Čína","MiniMax","Šanghaj","MiniMax-M3","Kromě textu umí i video a hlas.",["produkt"]],
+["Čína","Tencent","Šen-čen","Hy4","Majitel WeChatu, aplikace, bez které se v Číně skoro neobejdeš.",["produkt"]],
+["Čína","Baidu","Peking","ERNIE","Provozuje nejznámější čínský vyhledávač.",["produkt"]],
+["Čína","Xiaomi","Peking","MiMo","Znáš ji spíš jako výrobce mobilů. Vyvíjí ale i vlastní modely.",["produkt"]],
 ["Evropa","Mistral AI","Paříž, 2023","Mistral Large 4, Voxtral","Evropská jednička. V září 2026 získala 3 miliardy eur, hodnota firmy přesáhla 21 miliard.",["produkt","výzkum","otevřené modely"]],
 ["Evropa","Black Forest Labs","Freiburg, 2024","FLUX","Generátor obrázků od lidí, kteří stáli u Stable Diffusion.",["produkt","otevřené modely"]],
 ["Evropa","AMI Labs","Paříž, 2025","modely světa","Laboratoř Yanna LeCuna. Učí AI chápat fyzický svět, ne jen text.",["výzkum"]],
@@ -901,6 +911,9 @@ const FIRMY = [
 ["Jinde","Naver","Jižní Korea","HyperCLOVA X","Korejský vyhledávač s vlastním modelem v korejštině.",["produkt"]],
 ["Jinde","Sarvam AI","Indie, 2023","modely pro indické jazyky","Učí AI jazyky, na které velké firmy často zapomínají.",["produkt","výzkum"]]
 ];
+
+/* domovské stránky firem (první adresa = odkaz celé karty) */
+const WEBY={"OpenAI":["https://openai.com/"],"Anthropic":["https://www.anthropic.com/"],"Google DeepMind":["https://deepmind.google/"],"Meta":["https://ai.meta.com/"],"xAI":["https://x.ai/"],"Microsoft":["https://www.microsoft.com/"],"Amazon":["https://www.aboutamazon.com/"],"NVIDIA":["https://www.nvidia.com/"],"Alibaba":["https://www.alibabagroup.com/"],"DeepSeek":["https://www.deepseek.com/"],"Moonshot AI":["https://www.moonshot.ai/"],"ByteDance":["https://www.bytedance.com/"],"Z.ai (Zhipu)":["https://www.zhipuai.cn/en"],"MiniMax":["https://www.minimax.io/"],"Tencent":["https://www.tencent.com/"],"Baidu":["https://www.baidu.com/"],"Xiaomi":["https://www.mi.com/"],"Mistral AI":["https://mistral.ai/"],"Black Forest Labs":["https://bfl.ai/"],"AMI Labs":["https://amilabs.xyz/"],"ElevenLabs":["https://elevenlabs.io/"],"Apertus":["https://www.swiss-ai.org/"],"Cohere + Aleph Alpha":["https://cohere.com/","https://aleph-alpha.com/"],"Sakana AI":["https://sakana.ai/"],"TII":["https://www.tii.ae/"],"Naver":["https://www.navercorp.com/en"],"Sarvam AI":["https://www.sarvam.ai/"]};
 
 /* ===== KVÍZ ===== */
 const KVIZ = [
@@ -1129,7 +1142,7 @@ $$("main section[id]").forEach(s=>spy.observe(s));
 
 /* --- firmy --- */
 (()=>{const R={USA:"#38C4F0","Čína":"#FF6B4A",Evropa:"#F5B700",Jinde:"#8FD9B0"},bx=$("#regiony");
- const kr=r=>{$("#firmy").innerHTML=FIRMY.filter(f=>r==="Vše"||f[0]===r).map(f=>`<article class="firma" style="--r:${R[f[0]]}"><h4>${f[1]}</h4><p class="kde">${f[0]==="Jinde"?"":f[0]+" · "}${f[2]}</p><p><b>${f[3]}</b></p><p>${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");$$("button",bx).forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===r))};
+ const kr=r=>{$("#firmy").innerHTML=FIRMY.filter(f=>r==="Vše"||f[0]===r).map(f=>`<article class="firma" style="--r:${R[f[0]]}"><h4><a href="${WEBY[f[1]][0]}" target="_blank" rel="noopener">${f[1]}</a></h4><p class="kde">${f[0]==="Jinde"?"":f[0]+" · "}${f[2]}</p><p><b>${f[3]}</b></p><p>${f[4]}</p><ul>${f[5].map(x=>`<li>${x}</li>`).join("")}</ul><p class="web">${WEBY[f[1]].map(u=>`<a href="${u}" target="_blank" rel="noopener"${WEBY[f[1]].length>1?"":' tabindex="-1" aria-hidden="true"'}>${new URL(u).hostname.replace(/^www\./,"")}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`).join("")}</p></article>`).join("");$$("button",bx).forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===r))};
  bx.innerHTML=["Vše",...Object.keys(R)].map(r=>`<button type="button" data-r="${r}">${r}</button>`).join("");
  bx.addEventListener("click",e=>{const b=e.target.closest("button");if(b)kr(b.dataset.r)});kr("Vše");
 })();
@@ -1303,7 +1316,7 @@ const postav=()=>{I=[];const add=(o,t,x,go,dok)=>{x=x.replace(/\s+/g," ").trim()
   $$(".topbar a,.brand,.main-nav li:not(.nav-cta-m) a,.head-cta,main a.btn,.prehr a,main label,#regiony button,#roky button,.volby button").forEach(el=>{if(!el.closest("#trid,#kvizb"))add(nadpis(el),"",text(el).s||el.getAttribute("aria-label")||"",()=>el)});
   $$("main [role=img][aria-label]").forEach(el=>{if(!el.closest("#ctecka,#plot"))add(nadpis(el),"",el.getAttribute("aria-label"),()=>el)});
   INC.forEach(x=>{const el=$("#inc-"+x.i);const c=el.cloneNode(true);$("h3",c).remove();$$("button",c).forEach(b=>b.remove());add("Katalog případů",x.t,text(c).s,()=>{if(el.hidden){$("#fobr").checked=false;$$(".filtr input,.filtr select").forEach(f=>f.value="");$("#fq").dispatchEvent(new Event("input"))}return el})});
-  FIRMY.forEach((f,i)=>add("Kdo AI modely vyvíjí",f[1],[f[0],f[2],f[3],f[4],f[5].join(", ")].join(". "),()=>{$("#regiony button").click();return $$("#firmy .firma")[i]}));
+  FIRMY.forEach((f,i)=>add("Kdo AI modely vyvíjí",f[1],[f[0],f[2],f[3],f[4],f[5].join(", "),WEBY[f[1]].join(" ")].join(". "),()=>{$("#regiony button").click();return $$("#firmy .firma")[i]}));
   PRIBEHY.forEach(p=>{const t=document.createElement("div");t.innerHTML=`<svg>${p.sc()}</svg>`;p.kroky.forEach((k,i)=>{const obr=$$("text",t).filter(e=>{const l=e.closest(".lay");return l?+l.dataset.a===i+1:!i}).map(e=>e.textContent).join(" ");
     add("Příběh: "+p.t,k[0],(i?"":p.t+". "+p.tag+", "+p.p+". ")+k[1]+(i===p.kroky.length-1?" Co z toho plyne? "+p.pouceni:"")+(obr?" Na obrázku: "+obr:""),()=>{HLEDANI.pribeh(p.id,i);return $("#ctecka")})})});
   KVIZ.forEach((q,i)=>add("Kvíz",`Otázka ${i+1}: ${q[0]}`,q[1].join(", ")+". "+q[3],()=>{HLEDANI.kviz(i);return $("#kvizb")}));
