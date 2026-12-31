@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3KRTvKB6EwEvQOPtwWkRSgWU+19Bv/Btp5xT1fVAmII='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nečekané chování AI 2025–2026 | SPŠE a VOŠ Pardubice</title>
 <meta name="description" content="Výuková aplikace pro středoškoláky: co je generativní AI, kdo ji vyvíjí a jaké skutečné incidenty se staly při jejím testování v letech 2025 a 2026.">
@@ -1445,16 +1446,23 @@ form.addEventListener("click",e=>{if(ticho){e.preventDefault();e.stopPropagation
 
 /* ===== POČITADLO NÁVŠTĚV =====
    Číslo uchovává bezplatná služba Abacus (abacus.jasoncameron.dev). Jedna návštěva = jedno otevření webu
-   v jedné záložce, obnovení stránky se znovu nepočítá. Mimo zveřejněný web se číslo jen čte. */
+   v jedné záložce, obnovení stránky se znovu nepočítá. Mimo zveřejněný web se číslo jen čte.
+   BEZPEČNOST: ze služby se nikdy nenačítá kód, jen krátká textová odpověď. Přijme se z ní výhradně celé
+   kladné číslo a vypíše se jako prostý text. Kam se stránka smí připojit, omezuje i CSP v hlavičce. */
 (()=>{
 const el=document.querySelector("#navstevy"),K="umela-inteligence-navsteva",A="https://abacus.jasoncameron.dev/",C="svoboda-koduje/umela-inteligence";
 let byl=false;try{byl=!!sessionStorage.getItem(K)}catch(e){}
 const pocitat=location.hostname==="svoboda-koduje.github.io"&&!byl;
-const zkus=async n=>{
-  try{const r=await fetch(A+(pocitat?"hit/":"get/")+C,{cache:"no-store",referrerPolicy:"no-referrer"});
-    if(r.ok){const v=(await r.json()).value;if(pocitat)try{sessionStorage.setItem(K,"1")}catch(e){}
-      if(v>0){el.querySelector("b").textContent=v.toLocaleString("cs-CZ");el.hidden=false}return}
-    if(r.status===404)return}catch(e){}
+/* přečte nejvýš 200 bajtů, delší odpověď zahodí */
+const kratce=async r=>{const c=r.body.getReader(),d=new TextDecoder();let t="",n=0;
+  for(;;){const{done,value}=await c.read();if(done)return t+d.decode();n+=value.length;if(n>200){c.cancel();throw Error("dlouhá odpověď")}t+=d.decode(value,{stream:true})}};
+const cislo=t=>{const o=JSON.parse(t),v=o&&o.value;return typeof v==="number"&&Number.isSafeInteger(v)&&v>0&&v<1e9?v:0};
+const zkus=async n=>{const st=new AbortController(),h=setTimeout(()=>st.abort(),8000);
+  try{const r=await fetch(A+(pocitat?"hit/":"get/")+C,{cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:st.signal});
+    if(r.ok){if(pocitat)try{sessionStorage.setItem(K,"1")}catch(e){}
+      let v=0;try{v=cislo(await kratce(r))}catch(e){}
+      if(v){el.querySelector("b").textContent=v.toLocaleString("cs-CZ");el.hidden=false}return}
+    if(r.status===404)return}catch(e){}finally{clearTimeout(h)}
   /* plno (celá třída najednou) nebo výpadek: chvíli počkat a zkusit znovu */
   if(n<4)setTimeout(()=>zkus(n+1),n*6000+Math.random()*8000)};
 zkus(1);
